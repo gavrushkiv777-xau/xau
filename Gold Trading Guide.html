@@ -1,0 +1,253 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gold Trading Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Layout: light white/grey landing page, gold only on accents and buttons; hero -> what you get -> author -> who it's for -> results -> payment */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f3f4f6;
+  --surface: #ffffff;
+  --fg: #1c1e22;
+  --muted: #5f6570;
+  --line: #e1e3e7;
+  --gold: #c9a24a;
+  --gold-text: #8a6516;
+  --gold-grad: linear-gradient(135deg, #e9cf86 0%, #c9a24a 55%, #a87f26 100%);
+  --on-gold: #1c1608;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --bg-soft: #1c1f23; --surface: #1f2328; --fg: #f1f2f4; --muted: #a4a9b2;
+    --line: #2f343b; --gold: #d8b45a; --gold-text: #e3c273; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --bg-soft: #1c1f23; --surface: #1f2328; --fg: #f1f2f4; --muted: #a4a9b2;
+  --line: #2f343b; --gold: #d8b45a; --gold-text: #e3c273; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+}
+.wrap {
+  max-width: 1040px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.4rem, 4.5vw, 2rem); }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--gold-text); }
+.btn {
+  display: inline-block; background: var(--gold-grad); color: var(--on-gold); font-weight: 700; text-decoration: none;
+  padding: 14px 28px; border-radius: 10px; border: 0; cursor: pointer; font-family: var(--font-body); font-size: 1rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(168,127,38,.3); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.hero {
+  background: var(--bg-soft); border-bottom: 1px solid var(--line);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 3.5rem;
+}
+.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
+.hero h1 { font-size: clamp(1.9rem, 7vw, 3.2rem); margin: .8rem 0 1rem; }
+.hero h1 span { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { color: var(--muted); font-size: 1.08rem; max-width: 46ch; margin-bottom: 1.6rem; }
+.price-card {
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold);
+  border-radius: 14px; padding: 1.6rem; min-width: 0;
+}
+.price-card .label { color: var(--muted); font-size: .85rem; }
+.price { font-family: var(--font-display); font-size: 3rem; font-weight: 600; margin: .2rem 0 1rem; font-variant-numeric: tabular-nums; }
+.price-card ul { list-style: none; padding: 0; margin: 0 0 1.3rem; display: grid; gap: .55rem; }
+.price-card li { display: flex; gap: .6rem; font-size: .95rem; }
+.price-card li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .6em; background: var(--gold-grad); border-radius: 2px; }
+.price-card .btn { width: 100%; text-align: center; }
+
+section { padding-block: 3.5rem; }
+.head { display: grid; gap: .6rem; margin-bottom: 2rem; }
+
+.get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.get > div { border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; background: var(--surface); min-width: 0; }
+.get h3 { font-size: 1rem; margin-bottom: .5rem; }
+.get p { color: var(--muted); font-size: .95rem; }
+.get .tick { display: block; width: 36px; height: 3px; background: var(--gold-grad); margin-bottom: 1rem; border-radius: 2px; }
+
+.story { background: var(--bg-soft); border-block: 1px solid var(--line); }
+.story-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2.5rem; align-items: start; }
+.years { font-family: var(--font-display); font-size: clamp(4rem, 14vw, 7rem); line-height: 1; font-weight: 600;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.years-cap { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+.story-text { display: grid; gap: 1rem; color: var(--muted); max-width: 62ch; }
+.story-text strong { color: var(--fg); }
+
+.who { border-left: 3px solid var(--gold); padding: .4rem 0 .4rem 1.4rem; max-width: 62ch; }
+.who h2 { margin-bottom: .8rem; }
+.who p { color: var(--muted); }
+
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
+  border: 1px solid var(--line); border-radius: 14px; padding: 2rem; background: var(--surface); }
+.stat .num { font-family: var(--font-display); font-size: clamp(2.2rem, 9vw, 3.8rem); font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+.stat p { color: var(--muted); }
+.stat p b { color: var(--fg); }
+.note { font-size: .82rem; color: var(--muted); margin-top: .9rem; }
+
+.pay { background: var(--bg-soft); border-top: 1px solid var(--line); }
+.steps { display: grid; gap: 1rem; counter-reset: s; margin: 0 0 2rem; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; align-items: start; min-width: 0; }
+.steps li::before { content: counter(s); width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%;
+  background: var(--gold-grad); color: var(--on-gold); font-weight: 700; }
+.steps li > div { min-width: 0; padding-top: .3rem; }
+.steps a { color: var(--gold-text); font-weight: 700; word-break: break-all; }
+.wallet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; display: grid; gap: .9rem; }
+.wallet .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .9rem; color: var(--muted); }
+.wallet .meta b { color: var(--fg); }
+.addr { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.addr code {
+  flex: 1 1 280px; min-width: 0; background: var(--bg-soft); border: 1px dashed var(--gold); border-radius: 8px;
+  padding: .8rem 1rem; font-size: .92rem; word-break: break-all; user-select: all;
+}
+.copy { padding: 12px 22px; }
+.tg { display: inline-block; margin-top: 1.4rem; }
+
+footer { padding-block: 2rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .hero-grid, .story-grid, .get { grid-template-columns: 1fr; }
+  .stat { grid-template-columns: 1fr; gap: .8rem; padding: 1.4rem; }
+  section { padding-block: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Gold trading strategy</div>
+      <h1>Gold Trading <span>Guide</span></h1>
+      <p class="lead">A fully written-out gold trading strategy from a trader with over 7 years of experience who turned a losing path into a working system.</p>
+      <a class="btn" href="#pay">Get the guide</a>
+    </div>
+    <aside class="price-card">
+      <div class="label">Guide price</div>
+      <div class="price">$25</div>
+      <ul>
+        <li>Complete step-by-step gold trading strategy</li>
+        <li>Clear rules you need to follow</li>
+        <li>Suitable if you have never traded gold</li>
+      </ul>
+      <a class="btn" href="#pay">Buy for $25</a>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">What you get</div>
+        <h2>One system instead of chaos</h2>
+      </div>
+      <div class="get">
+        <div><span class="tick"></span><h3>A complete strategy</h3><p>A fully written-out gold trading strategy that you can apply step by step.</p></div>
+        <div><span class="tick"></span><h3>Clear rules</h3><p>The results depend on discipline, so every rule is described plainly and without ambiguity.</p></div>
+        <div><span class="tick"></span><h3>Explained from zero</h3><p>The guide breaks everything down, even if you have never opened a gold chart.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap story-grid">
+      <div>
+        <div class="years">7+</div>
+        <div class="years-cap">years in trading</div>
+      </div>
+      <div class="story-text">
+        <div class="eyebrow">Why this guide exists</div>
+        <h2 style="color:var(--fg)">Built out of losses</h2>
+        <p>I have been trading for more than 7 years. This guide did not come from theory. It came from <strong>losses and a lot of emotional swings</strong> that I went through.</p>
+        <p>I finally reached a system that works, and now I <strong>make money on gold</strong> with it. Everything I worked out is collected in this guide.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="who">
+        <div class="eyebrow">Who it's for</div>
+        <h2>Maybe you still don't know how to trade gold?</h2>
+        <p style="margin-top:.9rem">Then this guide lays it all out clearly: what gold trading is, how to approach it, and which rules to follow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stat">
+        <div class="num">55–75%</div>
+        <div>
+          <p><b>Winrate according to this guide's statistics</b>, when all the rules are followed.</p>
+          <p class="note">Trading involves a risk of losing capital. Results depend on the trader's discipline, and past performance does not guarantee future results. This guide is not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pay" id="pay">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Payment</div>
+        <h2>How to get the guide</h2>
+      </div>
+      <ol class="steps">
+        <li><div><b>Send $25</b> to the wallet below. Pay in USDT on the TRC20 network.</div></li>
+        <li><div><b>Take a screenshot of the payment.</b></div></li>
+        <li><div><b>Send the screenshot to me on Telegram:</b> <a href="https://t.me/apexxxxtradinggg" target="_blank" rel="noopener">https://t.me/apexxxxtradinggg</a></div></li>
+      </ol>
+
+      <div class="wallet">
+        <div class="meta"><span>Amount: <b>$25</b></span><span>Network: <b>TRC20</b></span></div>
+        <div class="addr">
+          <code id="wallet-addr">TDUQowHCDwPNVUWPQsqQg2cZBaQeaT5XGf</code>
+          <button class="btn copy" id="copy-btn" type="button">Copy</button>
+        </div>
+        <p class="note" style="margin:0">Send only via the TRC20 network. A transfer on another network may be lost.</p>
+      </div>
+      <a class="btn tg" href="https://t.me/apexxxxtradinggg" target="_blank" rel="noopener">Send screenshot on Telegram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Trading financial instruments carries a risk of losing funds. The guide's materials are for educational purposes.</div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-btn');
+  var el = document.getElementById('wallet-addr');
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function () {
+    var text = el.textContent.trim();
+    function done(ok) {
+      btn.textContent = ok ? 'Copied' : 'Selected, copy manually';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { select(); done(false); });
+    } else { select(); done(false); }
+  });
+})();
+</script>
+
+</body></html>
